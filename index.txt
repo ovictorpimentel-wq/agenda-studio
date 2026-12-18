@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agenda">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#a87770">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<style>
+html,body{margin:0;height:100%;background:#f6efe6;font-family:-apple-system,system-ui,sans-serif;color:#5a3e36}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#f6efe6}
+#setup{display:none;max-width:420px;margin:0 auto;padding:60px 24px;text-align:center}
+#setup img{width:96px;height:96px;border-radius:22px}
+#setup input{width:100%;box-sizing:border-box;padding:14px;font-size:16px;border:1px solid #c9b29a;border-radius:12px;margin:18px 0}
+#setup button{width:100%;padding:14px;font-size:17px;border:0;border-radius:12px;background:#8a5a44;color:#fff}
+#erro{color:#a33;min-height:1.2em}
+#trocar{position:fixed;left:0;bottom:0;width:40px;height:40px;opacity:0}
+</style>
+</head>
+<body>
+<div id="setup">
+  <img src="apple-touch-icon.png" alt="">
+  <h2>Agenda do studio</h2>
+  <p>Cole aqui o link da agenda (o link completo, com a chave). Só precisa fazer isso uma vez.</p>
+  <input id="link" type="url" placeholder="https://script.google.com/macros/s/.../exec?k=..." autocomplete="off">
+  <div id="erro"></div>
+  <button id="salvar">Abrir agenda</button>
+</div>
+<script>
+var KEY='agendaStudioLink';
+function abrir(url){
+  document.getElementById('setup').style.display='none';
+  var f=document.createElement('iframe');
+  f.src=url; f.setAttribute('allow','clipboard-write');
+  document.body.appendChild(f);
+}
+function setup(){
+  document.getElementById('setup').style.display='block';
+  document.getElementById('salvar').onclick=function(){
+    var v=document.getElementById('link').value.trim();
+    if(!/^https:\/\/script\.google\.com\/.+[?&]k=/.test(v)){document.getElementById('erro').textContent='Esse link não parece o da agenda.';return;}
+    localStorage.setItem(KEY,v); abrir(v);
+  };
+}
+var q=new URLSearchParams(location.search);
+if(q.has('trocar')) localStorage.removeItem(KEY);
+var salvo=localStorage.getItem(KEY);
+if(salvo) abrir(salvo); else setup();
+</script>
+</body>
+</html>

@@ -48,6 +48,7 @@ function setup(){
     localStorage.setItem(KEY,v); abrir(v);
   };
 }
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 var q=new URLSearchParams(location.search);
 if(q.has('trocar')) localStorage.removeItem(KEY);
 var salvo=localStorage.getItem(KEY);
